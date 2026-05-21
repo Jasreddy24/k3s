@@ -1,0 +1,25 @@
+commands to install k3s- 
+
+curl -sfL https://get.k3s.io | sh -
+
+token to add worker node- 
+
+sudo cat /var/lib/rancher/k3s/server/node-token
+
+ssh to worker node and run the below command to join Master node-
+
+curl -sfL https://get.k3s.io | K3S_URL=https://MASTER_PRIVATE_IP:6443 K3S_TOKEN=YOUR_TOKEN sh -
+
+verify the cluster connections-
+
+kubectl get nodes -o wide
+
+To rename nodes, run the below command-
+
+sudo kubectl label node ip-xxx-xx-xx-xxx node-role.kubernetes.io/master=true
+
+sudo kubectl label node ip-xxx-xx-xx-xxx node-role.kubernetes.io/worker=true
+
+sudo kubectl label node ip-xxx-xx-xx-xxx node-role.kubernetes.io/worker=true
+
+
