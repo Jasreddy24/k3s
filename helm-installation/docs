@@ -1,0 +1,9 @@
+helm installation command-
+
+curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+
+command to verify-
+
+helm version 
+
+

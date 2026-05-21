@@ -1,0 +1,47 @@
+check whether the helm installed or not-
+
+helm version 
+
+add argo CD helm repo-
+
+helm repo add argo https://argoproj.github.io/argo-helm
+
+Then, update-
+
+helm repo update
+
+Install Argo CD-
+
+create a namespace-
+
+kubectl create namespace argocd 
+
+Install Argo CD with the following command-
+
+helm install argocd argo/argo-cd \
+  -n argocd
+
+----------
+
+if helm failed to discover k3s cluster..
+
+create .kube directory, and copy default k3c config to config folder in .kube 
+
+mkdir -p ~/.kube
+sudo cp /etc/rancher/k3s/k3s.yaml ~/.kube/config
+sudo chown $USER:$USER ~/.kube/config
+chmod 600 ~/.kube/config
+
+----------
+
+after installation, do port-forwarding to access argo cd from browser ui-
+
+kubectl port-forward svc/argocd-server -n argocd 8080:443 --address 0.0.0.0
+
+To run the port-forward proccess background- 
+
+nohup kubectl port-forward svc/argocd-server -n argocd 8080:443 --address 0.0.0.0 > portforward.log 2>&1 &
+
+Password for the first time login-
+
+kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d
